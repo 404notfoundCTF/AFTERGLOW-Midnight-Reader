@@ -5,7 +5,7 @@ node_modules/
 dist/
 build/
 coverage/
-release/
+/release/
 *.tsbuildinfo
 
 # Local environment

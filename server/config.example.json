@@ -1,0 +1,14 @@
+{
+  "storagePath": "./library_data",
+  "server": {
+    "host": "127.0.0.1",
+    "port": 3000,
+    "allowRemote": false,
+    "trustProxy": false
+  },
+  "import": {
+    "maxUploadSizeMB": 2048
+  },
+  "seedDemoBooks": false,
+  "logLevel": "info"
+}

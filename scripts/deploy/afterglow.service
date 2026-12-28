@@ -1,0 +1,15 @@
+[Unit]
+Description=AFTERGLOW | 午夜书屋 Personal E-Book Library
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/afterglow
+ExecStart=/usr/bin/node /opt/afterglow/scripts/start-production.mjs
+Restart=on-failure
+RestartSec=5
+Environment=NODE_ENV=production
+EnvironmentFile=-/opt/afterglow/.env
+
+[Install]
+WantedBy=multi-user.target

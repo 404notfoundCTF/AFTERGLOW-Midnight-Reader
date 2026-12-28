@@ -1,0 +1,52 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout tag
+        uses: actions/checkout@v4
+
+      - name: Validate SemVer tag
+        run: |
+          echo "Tag: ${{ github.ref_name }}"
+          if [[ ! "${{ github.ref_name }}" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
+            echo "Invalid SemVer tag: ${{ github.ref_name }}"
+            exit 1
+          fi
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck & Test
+        run: |
+          npm run typecheck
+          npm test
+
+      - name: Build production bundle
+        run: npm run build
+
+      - name: Pack clean release archive (excludes user library & secrets)
+        env:
+          RELEASE_VERSION: ${{ github.ref_name }}
+        run: npm run release:pack
+
+      - name: Upload GitHub Release artifact
+        uses: softprops/action-gh-release@v2
+        with:
+          files: release/afterglow-${{ github.ref_name }}.zip
+          generate_release_notes: true

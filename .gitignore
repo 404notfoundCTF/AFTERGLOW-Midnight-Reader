@@ -1,0 +1,62 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+build/
+coverage/
+release/
+*.tsbuildinfo
+
+# Local environment
+.env
+.env.*
+!.env.example
+
+# Local configuration (generated from server/config.example.json)
+server/config.json
+
+# User library runtime data (uploaded books, covers, fonts, backups, trash, temp, inbox) — never commit
+library_data/*
+!/library_data/database/
+library_data/database/*
+!/library_data/database/afterglow.db
+library_data/.archive-secret.key
+/data/
+/storage/
+
+# Database files (the empty schema database library_data/database/afterglow.db is intentionally tracked)
+*.sqlite
+*.sqlite3
+*.db-wal
+*.db-shm
+*.db-journal
+
+# User uploaded content
+uploads/
+backups/
+/temp/
+/trash/
+
+# Test artifacts
+tests/.tmp/
+server/tests/.tmp/
+.test-tmp/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Operating system
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+.vscode/
+.idea/
+
+# Cache
+.cache/
+.tmp/

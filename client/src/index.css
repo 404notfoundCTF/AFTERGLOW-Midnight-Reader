@@ -1,0 +1,297 @@
+﻿@import "tailwindcss";
+@import "./styles/tokens.css";
+
+/* ───────────────────────── 阅读器：双栏书缝（唯一固定中线书脊，跟随阅读主题过渡） ───────────────────────── */
+.ma-book-gutter {
+  background: var(
+    --reader-gutter-bg,
+    linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0) 0%,
+      rgba(0, 0, 0, 0.14) 26%,
+      rgba(0, 0, 0, 0.34) 48%,
+      rgba(201, 163, 106, 0.32) 50%,
+      rgba(0, 0, 0, 0.34) 52%,
+      rgba(0, 0, 0, 0.14) 74%,
+      rgba(0, 0, 0, 0) 100%
+    )
+  );
+}
+
+/* ───────────────────────── 阅读页面（Reading Surface）极细材质纹理 ───────────────────────── */
+.ma-surface-tex-none {
+  background-blend-mode: normal;
+}
+
+.ma-surface-tex-midnight {
+  background-image:
+    radial-gradient(circle at 22% 16%, rgba(201, 163, 106, 0.032) 0%, transparent 56%),
+    radial-gradient(circle at 80% 84%, rgba(201, 163, 106, 0.022) 0%, transparent 58%);
+}
+
+.ma-surface-tex-parchment {
+  background-image:
+    radial-gradient(ellipse at 50% 44%, rgba(255, 250, 238, 0.42) 0%, rgba(167, 120, 66, 0.045) 74%, rgba(122, 94, 58, 0.08) 100%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(128, 102, 68, 0.014) 0px,
+      rgba(128, 102, 68, 0.014) 1px,
+      transparent 1px,
+      transparent 5px
+    );
+}
+
+.ma-surface-tex-forest {
+  background-image:
+    radial-gradient(ellipse at 48% 42%, rgba(164, 198, 173, 0.045) 0%, transparent 66%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.016) 0%, transparent 32%, rgba(0, 0, 0, 0.06) 100%);
+}
+
+.ma-surface-tex-paper {
+  background-image:
+    radial-gradient(ellipse at 50% 42%, rgba(255, 255, 255, 0.52) 0%, rgba(216, 214, 208, 0.08) 82%, rgba(180, 176, 168, 0.14) 100%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(80, 78, 72, 0.008) 0px,
+      rgba(80, 78, 72, 0.008) 1px,
+      transparent 1px,
+      transparent 4px
+    );
+}
+
+/* ───────────────────── 纸页翻动：纸张质感纹路 ───────────────────── */
+.ma-paper-tex-minimal {
+  background-image: none;
+}
+
+.ma-paper-tex-natural {
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(128, 128, 128, 0.015) 0px,
+      rgba(128, 128, 128, 0.015) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    radial-gradient(circle at 24% 30%, rgba(198, 154, 99, 0.03), transparent 65%);
+}
+
+.ma-paper-tex-enhanced {
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(128, 128, 128, 0.025) 0px,
+      rgba(128, 128, 128, 0.025) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(198, 154, 99, 0.022) 0px,
+      rgba(198, 154, 99, 0.022) 1px,
+      transparent 1px,
+      transparent 5px
+    ),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.035) 0%, transparent 55%, rgba(0, 0, 0, 0.05) 100%);
+}
+
+/* ───────────────────── 文本批注：下划线 / 波浪线 / 删除线 / 跳转闪烁 ───────────────────── */
+.ma-ann-underline {
+  text-decoration-line: underline;
+  text-decoration-style: solid;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.24em;
+  text-decoration-skip-ink: none;
+  text-decoration-color: var(--reader-accent-color, #C69A63);
+}
+
+.ma-ann-wavy {
+  text-decoration-line: underline;
+  text-decoration-style: wavy;
+  text-decoration-thickness: 1.35px;
+  text-underline-offset: 0.24em;
+  text-decoration-skip-ink: none;
+  text-decoration-color: var(--reader-accent-color, #D97706);
+}
+
+.ma-ann-strike {
+  text-decoration-line: line-through;
+  text-decoration-style: solid;
+  text-decoration-thickness: 1.6px;
+  text-decoration-color: currentColor;
+}
+
+@keyframes maAnnotationFlash {
+  0% {
+    box-shadow: 0 0 0 2px rgba(224, 188, 136, 0.9), 0 0 18px rgba(198, 154, 99, 0.55);
+    background-color: rgba(224, 188, 136, 0.42);
+  }
+  65% {
+    box-shadow: 0 0 0 1px rgba(224, 188, 136, 0.5), 0 0 10px rgba(198, 154, 99, 0.25);
+    background-color: rgba(224, 188, 136, 0.22);
+  }
+  100% {
+    box-shadow: none;
+    background-color: transparent;
+  }
+}
+
+.ma-annotation-flash {
+  animation: maAnnotationFlash 1.6s ease-out forwards;
+  border-radius: 2px;
+}
+
+/* ───────────────────── 3D 书架：增量入场 / 退场平滑动效 ───────────────────── */
+@keyframes maShelfBookEnter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes maShelfBookExit {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0) scale(0.92);
+  }
+}
+
+.ma-shelf-book-enter {
+  animation: maShelfBookEnter 360ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.ma-shelf-book-exit {
+  animation: maShelfBookExit 290ms cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ma-shelf-book-enter,
+  .ma-shelf-book-exit {
+    animation: none;
+  }
+}
+
+/* ───────────────────── PDF 顶部无级缩放滑块（黑金极简轨道） ───────────────────── */
+.ma-pdf-zoom-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    #a9895b 0%,
+    #a9895b var(--slider-pct, 25%),
+    #2e2d2b var(--slider-pct, 25%),
+    #2e2d2b 100%
+  );
+  outline: none;
+  cursor: pointer;
+}
+
+.ma-pdf-zoom-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 11px;
+  height: 11px;
+  border-radius: 999px;
+  background: #a9895b;
+  border: 1.5px solid #141314;
+  box-shadow: 0 0 0 1px rgba(169, 137, 91, 0.35);
+  transition: transform 0.14s ease, background-color 0.14s ease;
+}
+
+.ma-pdf-zoom-slider:hover::-webkit-slider-thumb,
+.ma-pdf-zoom-slider:focus-visible::-webkit-slider-thumb {
+  transform: scale(1.18);
+  background: #d4b483;
+}
+
+.ma-pdf-zoom-slider::-moz-range-thumb {
+  width: 11px;
+  height: 11px;
+  border-radius: 999px;
+  background: #a9895b;
+  border: 1.5px solid #141314;
+  box-shadow: 0 0 0 1px rgba(169, 137, 91, 0.35);
+  transition: transform 0.14s ease, background-color 0.14s ease;
+}
+
+.ma-pdf-zoom-slider:hover::-moz-range-thumb,
+.ma-pdf-zoom-slider:focus-visible::-moz-range-thumb {
+  transform: scale(1.18);
+  background: #d4b483;
+}
+
+/* ───────────────────── 智能听书高亮与指读交互（克制香槟金） ───────────────────── */
+.ma-tts-active-para {
+  background-color: rgba(169, 137, 91, 0.14);
+  box-shadow: inset 2.5px 0 0 rgba(169, 137, 91, 0.72);
+  border-radius: 2px;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ma-tts-active-sentence {
+  background-color: rgba(169, 137, 91, 0.16);
+  text-decoration: underline;
+  text-decoration-color: rgba(169, 137, 91, 0.62);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+  border-radius: 2px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.ma-tts-interactive [data-para-index]:hover {
+  background-color: rgba(169, 137, 91, 0.06);
+  box-shadow: inset 2px 0 0 rgba(169, 137, 91, 0.55);
+  cursor: pointer;
+}
+
+/* ───────────────────── PDF 可选中文本层（pdf.js TextLayer） ───────────────────── */
+/* 文字透明叠在 canvas 上，负责选中 / 复制 / 选区工具条与 AI 解析所需的 DOM 文本 */
+.ma-pdf-text-layer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: clip;
+  line-height: 1;
+  text-align: initial;
+  -webkit-text-size-adjust: none;
+  text-size-adjust: none;
+  forced-color-adjust: none;
+  transform-origin: 0 0;
+  z-index: 2;
+  user-select: text;
+  -webkit-user-select: text;
+  cursor: text;
+}
+
+.ma-pdf-text-layer :is(span, br) {
+  color: transparent;
+  position: absolute;
+  white-space: pre;
+  cursor: text;
+  transform-origin: 0% 0%;
+}
+
+.ma-pdf-text-layer ::selection {
+  background: rgba(198, 154, 99, 0.45);
+}
+
+.ma-pdf-text-layer[data-main-rotation="90"] {
+  transform: rotate(90deg) translateY(-100%);
+}
+.ma-pdf-text-layer[data-main-rotation="180"] {
+  transform: rotate(180deg) translate(-100%, -100%);
+}
+.ma-pdf-text-layer[data-main-rotation="270"] {
+  transform: rotate(270deg) translateX(-100%);
+}

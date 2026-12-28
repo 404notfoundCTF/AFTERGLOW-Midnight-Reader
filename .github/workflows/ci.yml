@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        node-version: [20, 22]
+
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Verify native better-sqlite3 loads
+        run: node -e "import('better-sqlite3').then(m => { const d = new m.default(':memory:'); console.log(d.prepare('select 1 as ok').get()); d.close(); })"
+
+      - name: Typecheck server & client
+        run: npm run typecheck
+
+      - name: Run automated test suites
+        run: npm test
+
+      - name: Production build & artifact verification
+        run: npm run build

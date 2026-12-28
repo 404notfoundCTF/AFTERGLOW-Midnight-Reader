@@ -1,0 +1,94 @@
+:root {
+  --bg-primary: #0B0B0C;
+  --bg-secondary: #181717;
+  --bg-elevated: #222020;
+
+  --gold-primary: #C69A63;
+  --gold-highlight: #E0BC88;
+
+  --text-primary: #E6E0D6;
+  --text-secondary: #8E8880;
+
+  --border-subtle: rgba(198, 154, 99, 0.16);
+  --border-strong: rgba(198, 154, 99, 0.36);
+
+  --paper-cream: #EFEAE0;
+  --paper-edge: #D7D0C3;
+
+  /* 独立阅读器操作界面（UI Chrome）品牌色：不随阅读纸张主题反转 */
+  --chrome-bg: #121213;
+  --chrome-elevated: #1A1919;
+  --chrome-text: #E6E0D6;
+  --chrome-muted: #938C84;
+  --chrome-border: rgba(201, 163, 106, 0.18);
+  --chrome-accent: #C9A36A;
+  --chrome-accent-hover: #E0BC88;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: Inter, "PingFang SC", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(198, 154, 99, 0.28) transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background: rgba(198, 154, 99, 0.26);
+    border-radius: 3px;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background: rgba(224, 188, 136, 0.45);
+  }
+}
+
+.font-mono-archive {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  letter-spacing: 0.06em;
+}
+
+.archive-grid-bg {
+  background-color: var(--bg-primary);
+  background-image:
+    linear-gradient(rgba(198, 154, 99, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(198, 154, 99, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.vertical-spine-text {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  font-feature-settings: "vhal" 1;
+}
+
+.book-3d-preserve {
+  transform-style: preserve-3d;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
